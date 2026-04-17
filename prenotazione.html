@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prenotazione Piscina ai Mulini</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#f5f7fb;
+  margin:0;
+  padding:20px;
+}
+
+.container {
+  max-width:420px;
+  margin:auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align:center;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#0d6efd;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💧 Prenota la Piscina ai Mulini</h2>
+
+<form id="bookingForm">
+
+<input type="text" id="nome" placeholder="Nome e Cognome" required>
+<input type="date" id="data" required>
+<input type="time" id="ora" required>
+<input type="number" id="persone" placeholder="Numero persone" required>
+<input type="tel" id="telefono" placeholder="Telefono" required>
+
+<button type="submit">Invia Prenotazione</button>
+
+</form>
+
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let nome = document.getElementById("nome").value;
+  let data = document.getElementById("data").value;
+  let ora = document.getElementById("ora").value;
+  let persone = document.getElementById("persone").value;
+  let telefono = document.getElementById("telefono").value;
+
+  let numero = "393286387458";
+
+  let messaggio = `💧 Prenotazione Piscina ai Mulini:%0A
+👤 Nome: ${nome}%0A
+📅 Data: ${data}%0A
+⏰ Ora: ${ora}%0A
+👥 Persone: ${persone}%0A
+📞 Telefono: ${telefono}`;
+
+  let url = `https://wa.me/${numero}?text=${messaggio}`;
+
+  window.location.href = url;
+});
+</script>
+
+</body>
+</html>
